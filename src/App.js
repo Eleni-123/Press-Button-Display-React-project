@@ -9,7 +9,7 @@ function App() {
           it!
         </p>
       </header>
-      <main className="bg-pink-400">
+      <main className="bg-blue-100">
         <button>Press me</button>
         <p className="text-pink-300">You have pressed the button times!</p>
       </main>
