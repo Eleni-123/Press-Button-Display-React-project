@@ -1,6 +1,10 @@
 import "./App.css";
+import React, { useState } from "react";
+import Posts from "./Posts";
 
 function App() {
+  const [count, setCount] = useState(0);
+
   return (
     <div className="App">
       <header className="App-header">
@@ -10,9 +14,25 @@ function App() {
         </p>
       </header>
       <main className="bg-blue-100">
-        <button>Press me</button>
-        <p className="text-pink-300">You have pressed the button times!</p>
+        <button
+          onClick={async () => {
+            setCount((precount) => precount + 1);
+          }}
+        >
+          Press me
+        </button>
+        {count === 0 ? (
+          <p>You haven't pressed the button yet!</p>
+        ) : (
+          <p>
+            {" "}
+            You have pressed the button {count} {count === 1 ? "time" : "times"}
+            !
+          </p>
+        )}
       </main>
+
+      <Posts />
     </div>
   );
 }
